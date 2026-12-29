@@ -500,6 +500,18 @@ h1,h2,h3,p{margin:0}
 .fld label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .fld input{width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);font-size:17px;font-family:inherit;background:#fff;color:var(--ink)}
 .fld input:focus{outline:none;border-color:var(--blue)}
+.phone-box{display:flex;align-items:stretch;min-height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;transition:border-color .15s}
+.phone-box:focus-within{border-color:var(--blue)}
+.cc-wrap{position:relative;flex-shrink:0;display:flex;align-items:center}
+.cc-vis{display:inline-flex;align-items:center;gap:6px;height:100%;padding:0 10px 0 12px;border-radius:12px 0 0 12px;background:var(--bg);border-right:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink);white-space:nowrap;pointer-events:none;transition:background .15s}
+.cc-wrap:hover .cc-vis,.cc-wrap:focus-within .cc-vis{background:var(--blue-soft)}
+.cc-flag{font-size:18px;line-height:1}
+.cc-code{font-variant-numeric:tabular-nums}
+.cc-chev{color:var(--muted);flex-shrink:0}
+.cc-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;margin:0;padding:0;appearance:none;-webkit-appearance:none}
+.phone-box input{flex:1;min-width:0;min-height:50px;border:0;border-radius:0 12px 12px 0;padding:11px 14px;font-size:17px;background:transparent}
+.phone-box input:focus{border-color:transparent}
+@media(max-width:374px){.cc-vis{padding:0 8px 0 10px;gap:4px;font-size:15px}.phone-box input{padding:11px 10px;font-size:16px}}
 .err{display:none;color:var(--no);font-size:13px;margin-top:5px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:12px 0 16px}
 .consent input{width:22px;height:22px;flex-shrink:0;accent-color:var(--blue);margin-top:1px}
@@ -966,7 +978,37 @@ h1,h2,h3,p{margin:0}
     <div class="sumbox"><span>Онлайн-занятия · фокус: <b id="f-zone">Колени</b></span><b>1 500 ₽/мес</b></div>
     <form id="rf-form" novalidate>
       <div class="fld"><label for="f-name">Имя</label><input id="f-name" type="text" autocomplete="given-name" placeholder="Ольга" required><div class="err" id="e-name">Напишите, как к вам обращаться</div></div>
-      <div class="fld"><label for="f-phone">Телефон</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+7 (999) 123-45-67" required><div class="err" id="e-phone">Укажите номер телефона, например +7 999 123-45-67</div></div>
+      <div class="fld">
+        <label for="f-phone">Телефон</label>
+        <div class="phone-box">
+          <div class="cc-wrap">
+            <span class="cc-vis" aria-hidden="true">
+              <span class="cc-flag" id="cc-flag">🇷🇺</span>
+              <span class="cc-code" id="cc-code">+7</span>
+              <svg class="cc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+            <select id="f-cc" class="cc-sel" aria-label="Код страны">
+              <option value="ru" selected>🇷🇺 Россия (+7)</option>
+              <option value="kz">🇰🇿 Казахстан (+7)</option>
+              <option value="by">🇧🇾 Беларусь (+375)</option>
+              <option value="uz">🇺🇿 Узбекистан (+998)</option>
+              <option value="kg">🇰🇬 Кыргызстан (+996)</option>
+              <option value="ge">🇬🇪 Грузия (+995)</option>
+              <option value="am">🇦🇲 Армения (+374)</option>
+              <option value="az">🇦🇿 Азербайджан (+994)</option>
+              <option value="cy">🇨🇾 Кипр (+357)</option>
+              <option value="tr">🇹🇷 Турция (+90)</option>
+              <option value="de">🇩🇪 Германия (+49)</option>
+              <option value="il">🇮🇱 Израиль (+972)</option>
+              <option value="us">🇺🇸 США / Канада (+1)</option>
+              <option value="ua">🇺🇦 Украина (+380)</option>
+              <option value="other">🌍 Другая страна (+)</option>
+            </select>
+          </div>
+          <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="999 123-45-67" required>
+        </div>
+        <div class="err" id="e-phone">Проверьте номер: для +7 нужно 10 цифр после кода</div>
+      </div>
       <div class="fld"><label for="f-email">Почта</label><input id="f-email" type="email" autocomplete="email" placeholder="name@mail.ru" required><div class="err" id="e-email">Проверьте адрес, например name@mail.ru</div></div>
       <label class="consent" style="margin:12px 0 8px"><input type="checkbox" id="f-consent-offer"><span>Принимаю условия <button type="button" class="lnk" data-open="m-offer">Публичной оферты</button> и соглашаюсь на автопродление подписки 1 500 ₽ каждые 30 дней (отмена в любой момент)</span></label>
       <div class="err" id="e-consent-offer" style="margin:-4px 0 8px">Примите условия Публичной оферты и подписки</div>
@@ -1323,14 +1365,124 @@ $("#reel").addEventListener("click", e => {
   v.addEventListener("seeked", () => { if (!dragging) updateSeekUI(); });
 })();
 
+const PHONE_COUNTRIES = {
+  ru:    {flag:"🇷🇺", code:"7",   min:10, max:10, groups:[3,3,2,2], sep:[" ","-","-"], ph:"999 123-45-67",  err:"Проверьте номер: для +7 нужно 10 цифр после кода"},
+  kz:    {flag:"🇰🇿", code:"7",   min:10, max:10, groups:[3,3,2,2], sep:[" ","-","-"], ph:"701 123-45-67",  err:"Проверьте номер: для +7 нужно 10 цифр после кода"},
+  by:    {flag:"🇧🇾", code:"375", min:9,  max:9,  groups:[2,3,2,2], sep:[" ","-","-"], ph:"29 123-45-67",   err:"Проверьте номер: для +375 нужно 9 цифр после кода"},
+  uz:    {flag:"🇺🇿", code:"998", min:9,  max:9,  groups:[2,3,2,2], sep:[" ","-","-"], ph:"90 123-45-67",   err:"Проверьте номер: для +998 нужно 9 цифр после кода"},
+  kg:    {flag:"🇰🇬", code:"996", min:9,  max:9,  groups:[3,3,3],   sep:[" "," "],     ph:"700 123 456",    err:"Проверьте номер: для +996 нужно 9 цифр после кода"},
+  ge:    {flag:"🇬🇪", code:"995", min:9,  max:9,  groups:[3,2,2,2], sep:[" "," "," "], ph:"555 12 34 56",   err:"Проверьте номер: для +995 нужно 9 цифр после кода"},
+  am:    {flag:"🇦🇲", code:"374", min:8,  max:8,  groups:[2,3,3],   sep:[" "," "],     ph:"91 123 456",     err:"Проверьте номер: для +374 нужно 8 цифр после кода"},
+  az:    {flag:"🇦🇿", code:"994", min:9,  max:9,  groups:[2,3,2,2], sep:[" ","-","-"], ph:"50 123-45-67",   err:"Проверьте номер: для +994 нужно 9 цифр после кода"},
+  cy:    {flag:"🇨🇾", code:"357", min:8,  max:8,  groups:[2,3,3],   sep:[" "," "],     ph:"99 123 456",     err:"Проверьте номер: для +357 нужно 8 цифр после кода"},
+  tr:    {flag:"🇹🇷", code:"90",  min:10, max:10, groups:[3,3,2,2], sep:[" ","-","-"], ph:"532 123-45-67",  err:"Проверьте номер: для +90 нужно 10 цифр после кода"},
+  de:    {flag:"🇩🇪", code:"49",  min:8,  max:12, groups:[3,4,5],   sep:[" "," "],     ph:"151 2345 6789",  err:"Проверьте номер после кода +49"},
+  il:    {flag:"🇮🇱", code:"972", min:8,  max:9,  groups:[2,3,4],   sep:[" "," "],     ph:"50 123 4567",    err:"Проверьте номер после кода +972"},
+  us:    {flag:"🇺🇸", code:"1",   min:10, max:10, groups:[3,3,4],   sep:[" ","-"],     ph:"555 123-4567",   err:"Проверьте номер: для +1 нужно 10 цифр после кода"},
+  ua:    {flag:"🇺🇦", code:"380", min:9,  max:9,  groups:[2,3,2,2], sep:[" ","-","-"], ph:"67 123-45-67",   err:"Проверьте номер: для +380 нужно 9 цифр после кода"},
+  other: {flag:"🌍", code:"",    min:9,  max:15, groups:[3,3,3,3,3], sep:[" "," "," "," "], ph:"44 7700 900123", err:"Укажите полный номер с кодом страны (9-15 цифр)"}
+};
+const PHONE_MATCH_ORDER = Object.keys(PHONE_COUNTRIES)
+  .filter(k => k !== "other" && k !== "kz")
+  .sort((a, b) => PHONE_COUNTRIES[b].code.length - PHONE_COUNTRIES[a].code.length);
+
+function formatLocalPhone(digits, c){
+  if (!digits) return "";
+  const clipped = digits.slice(0, c.max);
+  let out = "", pos = 0;
+  for (let i = 0; i < c.groups.length && pos < clipped.length; i++){
+    if (i > 0) out += c.sep[i - 1] || " ";
+    out += clipped.slice(pos, pos + c.groups[i]);
+    pos += c.groups[i];
+  }
+  if (pos < clipped.length) out += " " + clipped.slice(pos);
+  return out;
+}
+
+function getPhoneConfig(){
+  const sel = $("#f-cc");
+  return PHONE_COUNTRIES[sel ? sel.value : "ru"] || PHONE_COUNTRIES.ru;
+}
+
+function syncCountryUI(focusInput, reformat){
+  const c = getPhoneConfig();
+  $("#cc-flag").textContent = c.flag;
+  $("#cc-code").textContent = c.code ? ("+" + c.code) : "+";
+  const inp = $("#f-phone");
+  inp.placeholder = c.ph;
+  $("#e-phone").textContent = c.err;
+  if (reformat !== false){
+    const digits = inp.value.replace(/\D/g, "");
+    inp.value = formatLocalPhone(digits, c);
+  }
+  if (focusInput) inp.focus();
+}
+
+function handlePhoneInput(){
+  const inp = $("#f-phone"), sel = $("#f-cc");
+  const raw = inp.value;
+  const caret = inp.selectionStart ?? raw.length;
+  const digitsBeforeCaret = raw.slice(0, caret).replace(/\D/g, "").length;
+  let digits = raw.replace(/\D/g, "");
+  let strippedLead = 0;
+
+  if (raw.trim().startsWith("+")){
+    const matched = digits.length ? PHONE_MATCH_ORDER.find(k => digits.startsWith(PHONE_COUNTRIES[k].code)) : null;
+    if (matched){
+      const nextKey = (matched === "ru" && sel.value === "kz") ? "kz" : matched;
+      if (sel.value !== nextKey) sel.value = nextKey;
+      const codeLen = PHONE_COUNTRIES[nextKey].code.length;
+      digits = digits.slice(codeLen);
+      strippedLead = codeLen;
+      syncCountryUI(false, false);
+    } else if (digits.length < 4){
+      inp.value = "+" + digits;
+      $("#e-phone").style.display = "none";
+      return;
+    } else {
+      if (sel.value !== "other"){ sel.value = "other"; syncCountryUI(false, false); }
+    }
+  } else {
+    const c = getPhoneConfig();
+    if (c.code === "7" && digits.length >= 11 && (digits[0] === "7" || digits[0] === "8")){
+      digits = digits.slice(1);
+      strippedLead = 1;
+    } else if (c.code && digits.startsWith(c.code) && digits.length > c.max){
+      digits = digits.slice(c.code.length);
+      strippedLead = c.code.length;
+    }
+  }
+
+  const c = getPhoneConfig();
+  const formatted = formatLocalPhone(digits, c);
+  inp.value = formatted;
+  $("#e-phone").style.display = "none";
+
+  const targetDigits = Math.max(0, digitsBeforeCaret - strippedLead);
+  let newPos = 0, seen = 0;
+  while (newPos < formatted.length && seen < targetDigits){
+    if (/\d/.test(formatted[newPos])) seen++;
+    newPos++;
+  }
+  try { inp.setSelectionRange(newPos, newPos); } catch(_){}
+}
+
+$("#f-cc").addEventListener("change", () => { $("#e-phone").style.display = "none"; syncCountryUI(true); });
+$("#f-phone").addEventListener("input", handlePhoneInput);
+syncCountryUI(false);
+
 $("#rf-form").addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#f-name").value.trim(), rawPhone = $("#f-phone").value.trim(), email = $("#f-email").value.trim();
-  let phone = rawPhone.replace(/\D/g, "");
-  if (phone.length === 11 && phone.startsWith("8")) phone = "7" + phone.slice(1);
-  if (phone.length === 10) phone = "7" + phone;
-  const okN = name.length >= 2, okP = phone.length >= 10 && phone.length <= 15, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const name = $("#f-name").value.trim(), email = $("#f-email").value.trim();
+  const c = getPhoneConfig();
+  let local = $("#f-phone").value.replace(/\D/g, "");
+  if (c.code === "7" && local.length === 11 && (local[0] === "7" || local[0] === "8")) local = local.slice(1);
+  const phone = c.code + local;
+  const okN = name.length >= 2;
+  const okP = local.length >= c.min && local.length <= c.max && phone.length >= 9 && phone.length <= 15;
+  const okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   $("#e-name").style.display = okN ? "none" : "block";
+  $("#e-phone").textContent = c.err;
   $("#e-phone").style.display = okP ? "none" : "block";
   $("#e-email").style.display = okE ? "none" : "block";
   const okCO = $("#f-consent-offer").checked; $("#e-consent-offer").style.display = okCO ? "none" : "block";
